@@ -1,0 +1,20 @@
+{
+  "name": "lumen-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lumen Chat - Android app (Capacitor wrapper)",
+  "scripts": {
+    "android:add": "node -e \"require('fs').existsSync('android')||require('child_process').execSync('npx cap add android',{stdio:'inherit'})\"",
+    "android:patch": "node scripts/patch-android.js",
+    "android:sync": "npx cap sync android",
+    "build:apk": "npm run android:add && npm run android:patch && npm run android:sync && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^6.2.0"
+  }
+}
