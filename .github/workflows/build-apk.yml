@@ -25,11 +25,14 @@ jobs:
           java-version: '17'
 
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          npm install -D @capacitor/assets
 
       - name: Add Android platform & Sync
         run: |
           npx cap add android || true
+          npx capacitor-assets generate --android || true
           npx cap sync android
           node scripts/patch-android.js || true
 
